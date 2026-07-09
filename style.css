@@ -1,0 +1,137 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E VARIÁVEIS
+   ========================================================================== */
+:root {
+    --cor-fundo: #faf6f0;       /* Creme claro para o fundo do blog */
+    --cor-texto: #332c25;       /* Marrom escuro para leitura confortável */
+    --cor-principal: #c85a32;   /* Laranja terracota para títulos e destaques */
+    --cor-principal-hover: #a44320; /* Tom mais escuro para links ao passar o mouse */
+    --cor-cartao: #ffffff;      /* Branco para os fundos das receitas */
+    --cor-borda: #e6dfd5;       /* Bege para divisórias e bordas */
+    --cor-subtil: #706558;      /* Marrom claro para textos secundários */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO (HEADER)
+   ========================================================================== */
+header {
+    background-color: var(--cor-cartao);
+    border-bottom: 2px solid var(--cor-borda);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--cor-principal);
+    font-family: 'Georgia', serif;
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--cor-subtil);
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   3. LAYOUT PRINCIPAL (CONTAINER)
+   ========================================================================== */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   4. CARTÃO DA RECEITA (POST)
+   ========================================================================== */
+.post-receita {
+    background-color: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 35px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.categoria {
+    display: inline-block;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--cor-principal);
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.post-receita h2 {
+    font-family: 'Georgia', serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--cor-texto);
+}
+
+.meta-dados {
+    font-size: 0.9rem;
+    color: var(--cor-subtil);
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--cor-borda);
+    padding-bottom: 12px;
+}
+
+/* Bloco de Ingredientes e Modo de Preparo */
+.secao-culinaria {
+    margin: 25px 0;
+    background-color: #fdfcfb;
+    padding: 25px;
+    border-left: 4px solid var(--cor-principal);
+    border-radius: 4px;
+}
+
+.secao-culinaria h3 {
+    color: var(--cor-principal);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.secao-culinaria ul, 
+.secao-culinaria ol {
+    padding-left: 20px;
+}
+
+.secao-culinaria li {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+/* Destaque para números ou quantidades */
+.secao-culinaria strong {
+    color: var(--cor-texto);
+}
+
+/* ==========================================================================
+   5. RODAPÉ (FOOTER)
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--cor-subtil);
+    background-color: var(--cor-cartao);
+    border-top: 1px solid var(--cor-borda);
+    margin-top: 60px;
+    font-size: 0.95rem;
+}

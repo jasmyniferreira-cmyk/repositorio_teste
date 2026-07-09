@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor & Prosa | Blog de Receitas</title>
+    <style>
+        /* ==================== ESTILIZAÇÃO (CSS) ==================== */
+        :root {
+            --bg-color: #faf6f0;
+            --text-color: #332c25;
+            --accent-color: #c85a32;
+            --accent-hover: #a44320;
+            --card-bg: #ffffff;
+            --border-color: #e6dfd5;
+            --muted-text: #706558;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 2px solid var(--border-color);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            font-family: 'Georgia', serif;
+        }
+
+        header p {
+            color: var(--muted-text);
+            font-style: italic;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Abas de Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--muted-text);
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            color: var(--accent-color);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        /* Cartões de Postagem */
+        .post {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .post-category {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .post h2 {
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            margin: 10px 0;
+        }
+
+        .post-meta {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            margin-bottom: 20px;
+        }
+
+        /* Caixas específicas de receita */
+        .recipe-section {
+            margin: 20px 0;
+            background: #fdfcfb;
+            padding: 20px;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+        }
+
+        .recipe-section h3 {
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .recipe-section ul, .recipe-section ol {
+            padding-left: 20px;
+        }
+
+        .recipe-section li {
+            margin-bottom: 8px;
+        }
+
+        /* Seção de Comentários */
+        .comments-section {
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .comment-form input, .comment-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .comment-form button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .comment-form button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .comments-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .comment-item {
+            background: #fdfdfd;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted-text);
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sabor & Prosa</h1>
+        <p>Cozinha descomplicada, histórias saborosas e receitas fáceis.</p>
+    </header>
+
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterCategory(event, 'todos')">Todos</button>
+            <button class="filter-btn" onclick="filterCategory(event, 'salgados')">Salgados</button>
+            <button class="filter-btn" onclick="filterCategory(event, 'doces')">Doces</button>
+        </div>
+
+        <div id="blog-feed">
+            
+            <article class="post" data-category="salgados">
+                <span class="post-category">Salgados</span>
+                <h2>O Hambúrguer Caseiro Perfeito</h2>
+                <div class="post-meta">Por Amanda Silva | 20 minutos</div>
+                <div class="post-content">
+                    <p>Um bom hambúrguer artesanal salva qualquer noite da semana. Esqueça os congelados e venha ver como é fácil fazer o blend em casa.</p>
+                    
+                    <div class="recipe-section">
+                        <h3>Ingredientes</h3>
+                        <ul>
+                            <li>800g de carne moída (fraldinha ou acém)</li>
+                            <li>4 fatias de queijo prato ou cheddar</li>
+                            <li>4 pães de hambúrguer selados na manteiga</li>
+                            <li>Sal e pimenta-do-reino a gosto</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="comments-section">
+                    <h4>Comentários</h4>
+                    <form class="comment-form" onsubmit="addComment(event, 'comments-1')">
+                        <input type="text" placeholder="Seu nome" required>
+                        <textarea placeholder="O que achou da receita?" rows="2" required></textarea>
+                        <button type="submit">Enviar</button>
+                    </form>
+                    <ul class="comments-list" id="comments-1">
+                        <li class="comment-item">
+                            <div class="comment-author">Carlos Santos</div>
+                            <div>Fiz hoje e ficou idêntico ao de hamburgueria profissional!</div>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="post" data-category="doces">
+                <span class="post-category">Doces</span>
+                <h2>Mousse de Chocolate (3 Ingredientes)</h2>
+                <div class="post-meta">Por Amanda Silva | Prático</div>
+                <div class="post-content">
+                    <p>Sobremesa chique não precisa ser difícil. Essa receita fica incrivelmente aerada e leva poucos minutos de preparo.</p>
+                    
+                    <div class="recipe-section">
+                        <h3>Ingredientes</h3>
+                        <ul>
+                            <li>200g de chocolate meio amargo</li>
+                            <li>1 caixinha de creme de leite (200g)</li>
+                            <li>3 claras de ovo batidas em neve</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="comments-section">
+                    <h4>Comentários</h4>
+                    <form class="comment-form" onsubmit="addComment(event, 'comments-2')">
+                        <input type="text" placeholder="Seu nome" required>
+                        <textarea placeholder="O que achou da receita?" rows="2" required></textarea>
+                        <button type="submit">Enviar</button>
+                    </form>
+                    <ul class="comments-list" id="comments-2"></ul>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sabor & Prosa - Receitas com amor.</p>
+    </footer>
+
+    <script>
+        // Função para filtrar as receitas por categoria por clique
+        function filterCategory(event, category) {
+            // Remove destaque dos botões anteriores e adiciona no atual
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Esconde ou exibe posts baseado no atributo 'data-category'
+            const posts = document.querySelectorAll('.post');
+            posts.forEach(post => {
+                if (category === 'todos' || post.getAttribute('data-category') === category) {
+                    post.style.display = 'block';
+                } else {
+                    post.style.display = 'none';
+                }
+            });
+        }
+
+        // Função para simular o envio de um comentário em tempo real
+        function addComment(event, listId) {
+            event.preventDefault(); // Impede a página de recarregar
+            
+            const form = event.target;
+            const nameInput = form.querySelector('input');
+            const textInput = form.querySelector('textarea');
+            const list = document.getElementById(listId);
+
+            // Monta dinamicamente a estrutura de li com JS
+            const li = document.createElement('li');
+            li.className = 'comment-item';
+            li.innerHTML = `<div class="comment-author">${nameInput.value}</div><div>${textInput.value}</div>`;
+
+            list.appendChild(li); // Adiciona na tela instantaneamente
+
+            // Reseta o formulário
+            nameInput.value = '';
+            textInput.value = '';
+        }
+    </script>
+</body>
+</html>
